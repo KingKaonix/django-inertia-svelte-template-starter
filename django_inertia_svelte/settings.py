@@ -50,7 +50,10 @@ class Base(Configuration):
         'another_app'
     ]
 
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
     MIDDLEWARE = [
+        'django_inertia_svelte.middleware.CloudflareHttpsMiddleware',
         'django.middleware.security.SecurityMiddleware',
         'whitenoise.middleware.WhiteNoiseMiddleware',
         'django.contrib.sessions.middleware.SessionMiddleware',
