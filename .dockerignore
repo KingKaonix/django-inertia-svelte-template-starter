@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+static/dist
+collectedstatic
+db.sqlite3
+db.sqlite3-journal
+debug.log
+__pycache__
+*.pyc
+.venv
+venv

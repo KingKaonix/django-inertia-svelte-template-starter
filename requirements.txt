@@ -5,3 +5,5 @@ sqlparse==0.4.3
 inertia-django==0.5.2
 django-vite==2.0.2
 colorlog==6.7.0
+gunicorn==21.2.0
+whitenoise==6.6.0

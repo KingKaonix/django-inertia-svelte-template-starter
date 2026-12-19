@@ -12,12 +12,25 @@ class Base(Configuration):
     # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
     # SECURITY WARNING: keep the secret key used in production secret!
-    SECRET_KEY = 'django-insecure-j3^^k66udp0o2w69c(i$zg(20&4*is=^$tw&)r@fm-r(eb&2zr'
+    SECRET_KEY = os.environ.get(
+        'SECRET_KEY',
+        'django-insecure-j3^^k66udp0o2w69c(i$zg(20&4*is=^$tw&)r@fm-r(eb&2zr',
+    )
 
     # SECURITY WARNING: don't run with debug turned on in production!
-    DEBUG = True
+    DEBUG = os.environ.get('DEBUG', 'true').lower() in ('1', 'true', 'yes', 'on')
 
-    ALLOWED_HOSTS = []
+    ALLOWED_HOSTS = [
+        h.strip()
+        for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+        if h.strip()
+    ]
+
+    CSRF_TRUSTED_ORIGINS = [
+        o.strip()
+        for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',')
+        if o.strip()
+    ]
 
     # Application definition
     INSTALLED_APPS = [  # django apps
@@ -39,6 +52,7 @@ class Base(Configuration):
 
     MIDDLEWARE = [
         'django.middleware.security.SecurityMiddleware',
+        'whitenoise.middleware.WhiteNoiseMiddleware',
         'django.contrib.sessions.middleware.SessionMiddleware',
         'django.middleware.common.CommonMiddleware',
         'django.middleware.csrf.CsrfViewMiddleware',
